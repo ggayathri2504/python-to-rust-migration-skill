@@ -1,0 +1,13 @@
+{
+  "python": {"cmd": ["python", "migration/adapter.py"]},
+  "rust": {"cmd": ["rust/target/release/parity-adapter"]},
+  "cases_dir": "cases",
+  "routes_file": "routes.json",
+  "locked_files": ["adapter.py"],
+  "report": "parity-report.json",
+  "timeout_seconds": 30,
+  "compare_headers": ["content-type"],
+  "normalize": [
+    {"step": "response", "regex": "req_[0-9a-f]{16}", "replace": "req_X", "reason": "random request id"}
+  ]
+}
